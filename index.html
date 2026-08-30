@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="description" content="軽音班のスケジュールとお知らせをまとめたポータルサイト">
+  <title>軽音班ポータル</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./">
+      <img src="assets/keion.png" alt="軽音班ロゴ">
+      <span><b>軽音班</b><small>KEION PORTAL</small></span>
+    </a>
+    <a class="admin-link" href="admin.html">管理者</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">LIGHT MUSIC CLUB</p>
+        <h1>音を合わせる。<br><em>予定も、ひとつに。</em></h1>
+        <p class="hero-copy">練習・ライブ・集合時間から、班からのお知らせまで。<br>ここを見れば、次に何をするかすぐ分かる。</p>
+      </div>
+      <div class="hero-note">
+        <span>次の予定</span>
+        <strong id="next-event-title">読み込み中…</strong>
+        <time id="next-event-time">—</time>
+      </div>
+    </section>
+
+    <section class="section" id="announcements">
+      <div class="section-heading">
+        <div><p class="eyebrow">NEWS</p><h2>お知らせ</h2></div>
+        <span class="section-count" id="news-count">—</span>
+      </div>
+      <div class="news-grid" id="news-list">
+        <div class="loading">GitHubから読み込み中…</div>
+      </div>
+    </section>
+
+    <section class="section schedule-section" id="schedule">
+      <div class="section-heading">
+        <div><p class="eyebrow">SCHEDULE</p><h2>スケジュール</h2></div>
+        <span class="section-count" id="schedule-count">—</span>
+      </div>
+      <div class="schedule-list" id="schedule-list">
+        <div class="loading">GitHubから読み込み中…</div>
+      </div>
+    </section>
+
+    <section class="how-it-works">
+      <div><p class="eyebrow">HOW IT WORKS</p><h2>管理者が投稿すると、<br>ここに自動で反映。</h2></div>
+      <p>投稿データはGitHub Issuesで管理。サイトを直接編集する必要はない。管理者ページから「お知らせ」か「予定」を作ればOK。</p>
+      <a class="button" href="admin.html">管理者ページを見る →</a>
+    </section>
+  </main>
+
+  <footer>KEION PORTAL · Powered by GitHub</footer>
+  <script src="app.js"></script>
+</body>
+</html>
