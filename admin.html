@@ -1,109 +1,39 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>管理者 | 軽音班ポータル</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>管理者 | 軽音班ポータル</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="./"><img src="assets/keion.svg" alt="軽音班ロゴ"><span><b>軽音班</b><small>ADMIN</small></span></a>
-    <a class="admin-link" href="./">サイトへ</a>
-  </header>
-  <main class="admin-page">
-    <section class="admin-hero">
-      <p class="eyebrow">ADMIN PANEL</p>
-      <h1>管理する。</h1>
-      <p>管理者はGitHubアカウントでログイン。登録された管理者だけが、お知らせ・予定・トップページのキャッチフレーズを変更できる。</p>
-    </section>
+<header class="site-header"><a class="brand" href="./"><img src="assets/keion.svg" alt="軽音班ロゴ"><span><b>軽音班</b><small>ADMIN</small></span></a><a class="admin-link" href="./">サイトへ</a></header>
+<main class="admin-page">
+<section class="admin-hero"><p class="eyebrow">ADMIN PANEL</p><h1>管理する。</h1><p>管理者アカウントでログインすると、お知らせ・予定・トップページを管理できる。</p></section>
 
-    <section class="admin-card" id="login-card">
-      <h2>管理者ログイン</h2>
-      <p>GitHubで本人確認してから管理画面を開くよ。</p>
-      <a class="button" id="login-button" href="#">GitHubでログイン →</a>
-      <p class="admin-status" id="login-status">接続先を確認中…</p>
-    </section>
+<section class="admin-card" id="auth-card">
+  <div id="login-view"><h2>管理者ログイン</h2><p>登録したメールアドレスとパスワードでログイン。</p><form id="login-form" class="form-grid"><div class="field full"><label>メールアドレス</label><input id="login-email" type="email" autocomplete="username" required></div><div class="field full"><label>パスワード</label><input id="login-password" type="password" autocomplete="current-password" required></div><div class="field full"><button class="submit" type="submit">ログイン →</button></div></form><button class="text-button" id="show-register" type="button">管理者アカウントを作成する</button><p class="admin-status" id="login-status"></p></div>
+  <div id="register-view" hidden><h2>管理者アカウントを作成</h2><p>最初のアカウントだけはセットアップコードが必要。2人目以降は登録後、オーナーの承認が必要。</p><form id="register-form" class="form-grid"><div class="field full"><label>メールアドレス</label><input id="reg-email" type="email" autocomplete="email" required></div><div class="field full"><label>パスワード（10文字以上）</label><input id="reg-password" type="password" autocomplete="new-password" minlength="10" required></div><div class="field full"><label>セットアップコード（最初の管理者のみ）</label><input id="reg-code" type="password" autocomplete="off"></div><div class="field full"><button class="submit" type="submit">アカウントを作成 →</button></div></form><button class="text-button" id="show-login" type="button">ログインに戻る</button><p class="admin-status" id="register-status"></p></div>
+</section>
 
-    <div id="panel" hidden>
-      <section class="admin-card">
-        <h2>トップページを編集</h2>
-        <p>サイトに入ったときのキャッチフレーズや説明文をここから変更できる。</p>
-        <form id="settings-form" class="form-grid">
-          <div class="field"><label>小見出し</label><input id="cfg-eyebrow" placeholder="LIGHT MUSIC CLUB"></div>
-          <div class="field"><label>サイト名</label><input id="cfg-site-name" placeholder="軽音班"></div>
-          <div class="field full"><label>キャッチフレーズ 1行目</label><input id="cfg-title-1" required></div>
-          <div class="field full"><label>キャッチフレーズ 2行目</label><input id="cfg-title-2" required></div>
-          <div class="field full"><label>説明文</label><textarea id="cfg-description" required></textarea></div>
-          <div class="field"><label>英字サブタイトル</label><input id="cfg-subname" placeholder="KEION PORTAL"></div>
-          <div class="field full"><button class="submit" type="submit">サイト設定を保存する →</button></div>
-        </form>
-        <p class="admin-status" id="settings-status"></p>
-      </section>
-
-      <section class="admin-card">
-        <h2>お知らせを投稿</h2>
-        <p>練習変更、ライブ連絡、持ち物、集合時間など。</p>
-        <form id="news-form" class="form-grid">
-          <div class="field full"><label>タイトル</label><input id="news-title" required placeholder="例：9月のライブについて"></div>
-          <div class="field full"><label>本文</label><textarea id="news-body" required placeholder="みんなに伝えたい内容を入力"></textarea></div>
-          <div class="field full"><button class="submit" type="submit">お知らせを投稿する →</button></div>
-        </form>
-      </section>
-
-      <section class="admin-card">
-        <h2>予定を追加</h2>
-        <form id="event-form" class="form-grid">
-          <div class="field"><label>タイトル</label><input id="event-title" required placeholder="例：全体練習"></div>
-          <div class="field"><label>日時</label><input id="event-date" type="datetime-local" required></div>
-          <div class="field"><label>場所</label><input id="event-place" placeholder="例：音楽室"></div>
-          <div class="field"><label>内容</label><input id="event-content" placeholder="例：文化祭曲の通し練習"></div>
-          <div class="field full"><button class="submit" type="submit">予定を投稿する →</button></div>
-        </form>
-      </section>
-
-      <section class="admin-card admin-actions">
-        <h2 id="whoami">ログイン中</h2>
-        <a class="button" id="logout-button" href="#">ログアウト</a>
-        <a class="button" href="https://github.com/RmkyPotechi/fuzzrock/issues">GitHubの投稿一覧 ↗</a>
-      </section>
-    </div>
-    <a class="back" href="./">← サイトに戻る</a>
-  </main>
-  <footer>KEION PORTAL · ADMIN</footer>
-  <script src="admin-api-config.js"></script>
-  <script>
-    const $ = s => document.querySelector(s);
-    const API = (typeof ADMIN_API === 'string' ? ADMIN_API : '').replace(/\/$/, '');
-    const setStatus = (id, text, ok=false) => { const el=$(id); el.textContent=text; el.className=`admin-status ${ok?'ok':''}`; };
-    $('#login-button').href = API ? `${API}/auth/login` : '#';
-    if (!API || API.includes('YOUR-WORKER-URL')) setStatus('#login-status','まだ管理APIの接続先が設定されていないよ。admin-api-config.js を設定してね。');
-
-    async function api(path, options={}) {
-      const res = await fetch(`${API}${path}`, { ...options, credentials:'include', headers:{'Content-Type':'application/json',...(options.headers||{})} });
-      const data = await res.json().catch(()=>({}));
-      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-      return data;
-    }
-    async function boot() {
-      if (!API || API.includes('YOUR-WORKER-URL')) return;
-      try {
-        const me = await api('/api/me');
-        $('#login-card').hidden = true; $('#panel').hidden = false; $('#whoami').textContent = `ログイン中：${me.login}`;
-        const cfg = await fetch('./site-config.json?ts='+Date.now()).then(r=>r.json());
-        $('#cfg-eyebrow').value=cfg.eyebrow||''; $('#cfg-site-name').value=cfg.siteName||''; $('#cfg-title-1').value=cfg.titleLine1||''; $('#cfg-title-2').value=cfg.titleLine2||''; $('#cfg-description').value=cfg.description||''; $('#cfg-subname').value=cfg.siteSubname||'';
-      } catch (e) { setStatus('#login-status','管理者ログインが必要だよ。'); }
-    }
-
-    $('#settings-form').addEventListener('submit', async e => {
-      e.preventDefault(); setStatus('#settings-status','保存中…');
-      try { await api('/api/config',{method:'PUT',body:JSON.stringify({eyebrow:$('#cfg-eyebrow').value,siteName:$('#cfg-site-name').value,titleLine1:$('#cfg-title-1').value,titleLine2:$('#cfg-title-2').value,description:$('#cfg-description').value,siteSubname:$('#cfg-subname').value})}); setStatus('#settings-status','保存したよ。GitHub Pagesのデプロイ後にサイトへ反映される。',true); }
-      catch(e){setStatus('#settings-status',e.message);}
-    });
-    $('#news-form').addEventListener('submit', async e => { e.preventDefault(); try { const r=await api('/api/news',{method:'POST',body:JSON.stringify({title:$('#news-title').value,body:$('#news-body').value})}); alert('お知らせを投稿したよ！'); if(r.url) window.open(r.url,'_blank'); e.target.reset(); } catch(e){alert(e.message);} });
-    $('#event-form').addEventListener('submit', async e => { e.preventDefault(); try { const r=await api('/api/event',{method:'POST',body:JSON.stringify({title:$('#event-title').value,datetime:$('#event-date').value.replace('T',' '),place:$('#event-place').value,content:$('#event-content').value})}); alert('予定を投稿したよ！'); if(r.url) window.open(r.url,'_blank'); e.target.reset(); } catch(e){alert(e.message);} });
-    $('#logout-button').addEventListener('click', e => { e.preventDefault(); window.location.href=`${API}/auth/logout`; });
-    boot();
-  </script>
-</body>
-</html>
+<div id="panel" hidden>
+<section class="admin-card"><h2>トップページを編集</h2><form id="settings-form" class="form-grid"><div class="field"><label>小見出し</label><input id="cfg-eyebrow"></div><div class="field"><label>サイト名</label><input id="cfg-site-name"></div><div class="field full"><label>キャッチフレーズ 1行目</label><input id="cfg-title-1" required></div><div class="field full"><label>キャッチフレーズ 2行目</label><input id="cfg-title-2" required></div><div class="field full"><label>説明文</label><textarea id="cfg-description" required></textarea></div><div class="field"><label>英字サブタイトル</label><input id="cfg-subname"></div><div class="field full"><button class="submit" type="submit">サイト設定を保存する →</button></div></form><p class="admin-status" id="settings-status"></p></section>
+<section class="admin-card"><h2>お知らせを投稿</h2><form id="news-form" class="form-grid"><div class="field full"><label>タイトル</label><input id="news-title" required></div><div class="field full"><label>本文</label><textarea id="news-body" required></textarea></div><div class="field full"><button class="submit" type="submit">お知らせを投稿する →</button></div></form></section>
+<section class="admin-card"><h2>予定を追加</h2><form id="event-form" class="form-grid"><div class="field"><label>タイトル</label><input id="event-title" required></div><div class="field"><label>日時</label><input id="event-date" type="datetime-local" required></div><div class="field"><label>場所</label><input id="event-place"></div><div class="field"><label>内容</label><input id="event-content"></div><div class="field full"><button class="submit" type="submit">予定を投稿する →</button></div></form></section>
+<section class="admin-card" id="admin-management" hidden><h2>管理者の承認</h2><div id="admin-list"></div></section>
+<section class="admin-card admin-actions"><h2 id="whoami">ログイン中</h2><button class="button" id="logout-button">ログアウト</button></section>
+</div>
+<a class="back" href="./">← サイトに戻る</a></main><footer>KEION PORTAL · ADMIN</footer>
+<script src="admin-api-config.js"></script><script>
+const $=s=>document.querySelector(s);const API=(typeof ADMIN_API==='string'?ADMIN_API:'').replace(/\/$/,'');
+function status(id,t,ok=false){const e=$(id);e.textContent=t;e.className=`admin-status ${ok?'ok':''}`}
+async function api(path,opt={}){const r=await fetch(`${API}${path}`,{...opt,credentials:'include',headers:{'Content-Type':'application/json',...(opt.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||`HTTP ${r.status}`);return d}
+$('#show-register').onclick=()=>{$('#login-view').hidden=true;$('#register-view').hidden=false};$('#show-login').onclick=()=>{$('#register-view').hidden=true;$('#login-view').hidden=false};
+$('#login-form').onsubmit=async e=>{e.preventDefault();status('#login-status','ログイン中…');try{await api('/api/login',{method:'POST',body:JSON.stringify({email:$('#login-email').value,password:$('#login-password').value})});await boot()}catch(x){status('#login-status',x.message)}};
+$('#register-form').onsubmit=async e=>{e.preventDefault();status('#register-status','登録中…');try{const d=await api('/api/register',{method:'POST',body:JSON.stringify({email:$('#reg-email').value,password:$('#reg-password').value,setupCode:$('#reg-code').value})});status('#register-status',d.message,true);$('#register-form').reset();if(d.approved){$('#register-view').hidden=true;$('#login-view').hidden=false}}catch(x){status('#register-status',x.message)}};
+async function boot(){try{const me=await api('/api/me');$('#auth-card').hidden=true;$('#panel').hidden=false;$('#whoami').textContent=`ログイン中：${me.email}`;const d=await api('/api/public');const c=d.config||{};$('#cfg-eyebrow').value=c.eyebrow||'';$('#cfg-site-name').value=c.site_name||'';$('#cfg-title-1').value=c.title_line1||'';$('#cfg-title-2').value=c.title_line2||'';$('#cfg-description').value=c.description||'';$('#cfg-subname').value=c.site_subname||'';if(me.role==='owner'){ $('#admin-management').hidden=false;loadAdmins(); }}catch(x){}}
+$('#settings-form').onsubmit=async e=>{e.preventDefault();status('#settings-status','保存中…');try{await api('/api/config',{method:'PUT',body:JSON.stringify({eyebrow:$('#cfg-eyebrow').value,siteName:$('#cfg-site-name').value,titleLine1:$('#cfg-title-1').value,titleLine2:$('#cfg-title-2').value,description:$('#cfg-description').value,siteSubname:$('#cfg-subname').value})});status('#settings-status','保存したよ。',true)}catch(x){status('#settings-status',x.message)}};
+$('#news-form').onsubmit=async e=>{e.preventDefault();try{await api('/api/news',{method:'POST',body:JSON.stringify({title:$('#news-title').value,body:$('#news-body').value})});alert('お知らせを投稿したよ！');e.target.reset()}catch(x){alert(x.message)}};
+$('#event-form').onsubmit=async e=>{e.preventDefault();try{await api('/api/event',{method:'POST',body:JSON.stringify({title:$('#event-title').value,datetime:$('#event-date').value.replace('T',' '),place:$('#event-place').value,content:$('#event-content').value})});alert('予定を投稿したよ！');e.target.reset()}catch(x){alert(x.message)}};
+async function loadAdmins(){const d=await api('/api/admins');$('#admin-list').innerHTML=d.admins.map(a=>`<div class="admin-row"><span>${a.email}${a.role==='owner'?'（オーナー）':''}</span><span>${a.approved?'承認済み':'未承認'}</span>${a.role!=='owner'?(a.approved?`<button onclick="revoke(${a.id})">停止</button>`:`<button onclick="approve(${a.id})">承認</button>`):''}</div>`).join('')}
+async function approve(id){await api('/api/admins/approve',{method:'POST',body:JSON.stringify({id})});loadAdmins()}async function revoke(id){await api('/api/admins/revoke',{method:'POST',body:JSON.stringify({id})});loadAdmins()}
+$('#logout-button').onclick=async()=>{await api('/api/logout',{method:'POST'});location.reload()};boot();
+</script></body></html>
