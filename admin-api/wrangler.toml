@@ -2,8 +2,11 @@ name = "fuzzrock-admin-api"
 main = "worker.js"
 compatibility_date = "2026-08-30"
 
+[[d1_databases]]
+binding = "DB"
+database_name = "fuzzrock-db"
+database_id = "YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
 [vars]
-GITHUB_REPO = "RmkyPotechi/fuzzrock"
 SITE_ORIGIN = "https://rmkypotechi.github.io/fuzzrock"
-ADMIN_USERS = "RmkyPotechi"
-GITHUB_CALLBACK_URL = "https://fuzzrock.ryoooyu.workers.dev/auth/callback"
